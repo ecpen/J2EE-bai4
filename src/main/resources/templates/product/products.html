@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sản phẩm</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background-color: #f4f4f4; }
+        img { max-height: 80px; }
+        a.button { margin: 10px 0; display: inline-block; padding: 8px 12px; background: #28a745; color: white; text-decoration: none; border-radius: 4px; }
+        form { display: inline; }
+    </style>
+</head>
+<body>
+<h1>Danh sách sản phẩm</h1>
+<a class="button" th:href="@{/products/create}">Thêm sản phẩm mới</a>
+<table>
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Ảnh</th>
+        <th>Danh mục</th>
+        <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="product, stat : ${listProduct}">
+        <td th:text="${stat.count}"></td>
+        <td th:text="${product.name}"></td>
+        <td th:text="${product.price}"></td>
+        <td><img th:if="${product.image != null}" th:src="@{/images/{img}(img=${product.image})}" alt="Ảnh"></td>
+        <td th:text="${product.category != null ? product.category.name : '-'}"></td>
+        <td>
+            <a th:href="@{/products/edit/{id}(id=${product.id})}" class="button" style="background:#007bff;">Edit</a>
+            <form th:action="@{/products/delete/{id}(id=${product.id})}" method="post" style="display:inline">
+                <button type="submit" onclick="return confirmDelete();" style="background:#dc3545;color:white;border:none;padding:5px 10px;border-radius:4px;">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<script>
+    function confirmDelete() {
+        return window.confirm('Bạn có chắc muốn xóa sản phẩm này không?');
+    }
+</script>
+</body>
+</html>

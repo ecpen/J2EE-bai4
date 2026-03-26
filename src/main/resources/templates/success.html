@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thành công</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; text-align: center; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1 class="success" th:text="${message}">Thành công!</h1>
+    <p><a href="/register">Đăng ký thêm</a></p>
+</body>
+</html>
